@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Імпорт даних</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: sans-serif; padding: 50px; text-align: center; }
+        .upload-card { background: #161b22; border: 1px solid #30363d; padding: 30px; border-radius: 12px; display: inline-block; }
+        input[type="file"] { margin-bottom: 20px; color: #58a6ff; }
+        button { background: #238636; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2ea043; }
+        a { color: #58a6ff; text-decoration: none; display: block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="upload-card">
+        <h1>Виберіть CSV файл</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="csv_file" accept=".csv" required>
+            <br>
+            <button type="submit">Завантажити дані</button>
+        </form>
+        <a href="{% url 'student_list' %}">← Назад до списку</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти успішності</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: sans-serif;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #161b22;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+        }
+        h1 { color: #ffffff; text-align: center; }
+        canvas { margin-top: 20px; }
+        .back-link {
+            display: block;
+            margin-bottom: 20px;
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="{% url 'student_list' %}" class="back-link">← Назад до списку</a>
+    <h1>📊 Середня успішність по групах</h1>
+
+    <canvas id="gradeChart"></canvas>
+</div>
+
+<script>
+    const ctx = document.getElementById('gradeChart').getContext('2d');
+
+    const labels = {{ labels|safe }};
+    const pythonData = {{ python_data|safe }};
+    const mathData = {{ math_data|safe }};
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+    {
+        label: 'Середній бал Python',
+        data: pythonData,
+        backgroundColor: 'rgba(255, 159, 28, 0.6)',
+        borderColor: '#ff9f1c',
+        borderWidth: 1
+    },
+    {
+        label: 'Середній бал Math',
+        data: mathData,
+        backgroundColor: 'rgba(46, 196, 182, 0.6)',
+        borderColor: '#2ec4b6',
+        borderWidth: 1
+    },
+    {
+        label: 'Середній бал Go',
+        data: {{ go_data|safe }},
+        backgroundColor: 'rgba(0, 180, 216, 0.6)',
+        borderColor: '#00b4d8',
+        borderWidth: 1
+    }
+]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: { color: '#30363d' },
+                    ticks: { color: '#c9d1d9' }
+                },
+                x: {
+                    grid: { color: '#30363d' },
+                    ticks: { color: '#c9d1d9' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#ffffff' }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
